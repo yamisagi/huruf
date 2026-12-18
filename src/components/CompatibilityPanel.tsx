@@ -2,6 +2,7 @@
 
 import { HeartHandshake } from "lucide-react";
 import type { CompatibilityResult } from "@/src/lib/ebcedEngine";
+import { useLanguage } from "@/src/lib/i18n";
 import { compatibilityStyles } from "./compatibilityStyles";
 import { ELEMENT_BADGE_STYLES, ebcedStyles } from "./ebcedStyles";
 
@@ -20,6 +21,8 @@ export function CompatibilityPanel({
   onNameBChange,
   result,
 }: CompatibilityPanelProps) {
+  const { t } = useLanguage();
+
   return (
     <div className={compatibilityStyles.wrapper}>
       <form
@@ -28,15 +31,16 @@ export function CompatibilityPanel({
         className={compatibilityStyles.formGrid}
       >
         <h2 id="compat-form-heading" className="sr-only">
-          İki İsim Uyumu Formu
+          {t.compatibility.headingSr}
         </h2>
         <p className="sm:col-span-2 text-xs leading-relaxed text-[#9AA6BE]">
-          Bu alan iki farklı kişinin isim uyumunu karşılaştırmak içindir. Tek bir kişiye iki isim koyacaksanız{" "}
-          <span className="text-[#F3D98B]">İsim Analizi</span> sekmesindeki Kişi Adı alanına aralarında boşluk bırakarak birlikte yazın.
+          {t.compatibility.guidanceBeforeTab}
+          <span className="text-[#F3D98B]">{t.compatibility.guidanceTabName}</span>
+          {t.compatibility.guidanceAfterTab}
         </p>
         <div>
           <label htmlFor="compat-name-a" className={ebcedStyles.label}>
-            Birinci İsim
+            {t.compatibility.firstNameLabel}
           </label>
           <input
             id="compat-name-a"
@@ -47,13 +51,13 @@ export function CompatibilityPanel({
             spellCheck={false}
             value={nameA}
             onChange={(e) => onNameAChange(e.target.value)}
-            placeholder="Örn. Yusuf"
+            placeholder={t.compatibility.firstNamePlaceholder}
             className={ebcedStyles.input}
           />
         </div>
         <div>
           <label htmlFor="compat-name-b" className={ebcedStyles.label}>
-            İkinci İsim
+            {t.compatibility.secondNameLabel}
           </label>
           <input
             id="compat-name-b"
@@ -64,7 +68,7 @@ export function CompatibilityPanel({
             spellCheck={false}
             value={nameB}
             onChange={(e) => onNameBChange(e.target.value)}
-            placeholder="Örn. Zeynep"
+            placeholder={t.compatibility.secondNamePlaceholder}
             className={ebcedStyles.input}
           />
         </div>
@@ -80,24 +84,27 @@ export function CompatibilityPanel({
               </div>
               <div className={compatibilityStyles.metaRow}>
                 <span className={compatibilityStyles.ebcedText}>
-                  Ebced: {result.analysisA.combinedTotal}
+                  {t.compatibility.ebcedPrefix} {result.analysisA.combinedTotal}
                 </span>
                 <span
                   className={`${compatibilityStyles.elementPill} ${
                     ELEMENT_BADGE_STYLES[result.analysisA.dominantElement.key].badge
                   }`}
                 >
-                  {result.analysisA.dominantElement.turkishName}
+                  {result.analysisA.dominantElement.name}
                 </span>
               </div>
             </div>
 
             <div className={compatibilityStyles.harmonyCard}>
               <HeartHandshake className={compatibilityStyles.harmonyIcon} aria-hidden="true" />
-              <div className={compatibilityStyles.harmonyScore}>%{result.harmonyScore}</div>
+              <div className={compatibilityStyles.harmonyScore}>
+                {t.compatibility.formatScore(result.harmonyScore)}
+              </div>
               <div className={compatibilityStyles.harmonyTier}>{result.harmonyTier}</div>
               <div className={compatibilityStyles.harmonySign}>
-                Ortak Ebced: {result.combinedTotal} (Sağîr: {result.combinedEbcedSagir})
+                {t.compatibility.combinedPrefix} {result.combinedTotal} ({t.compatibility.sagirPrefix}{" "}
+                {result.combinedEbcedSagir})
               </div>
             </div>
 
@@ -108,28 +115,26 @@ export function CompatibilityPanel({
               </div>
               <div className={compatibilityStyles.metaRow}>
                 <span className={compatibilityStyles.ebcedText}>
-                  Ebced: {result.analysisB.combinedTotal}
+                  {t.compatibility.ebcedPrefix} {result.analysisB.combinedTotal}
                 </span>
                 <span
                   className={`${compatibilityStyles.elementPill} ${
                     ELEMENT_BADGE_STYLES[result.analysisB.dominantElement.key].badge
                   }`}
                 >
-                  {result.analysisB.dominantElement.turkishName}
+                  {result.analysisB.dominantElement.name}
                 </span>
               </div>
             </div>
           </div>
 
           <div className={ebcedStyles.subCard}>
-            <h3 className={compatibilityStyles.summaryTitle}>Unsur &amp; Mizaç Etkileşimi</h3>
+            <h3 className={compatibilityStyles.summaryTitle}>{t.compatibility.summaryTitle}</h3>
             <p className={compatibilityStyles.summaryBody}>{result.summary}</p>
           </div>
         </div>
       ) : (
-        <div className={compatibilityStyles.emptyState}>
-          Uyum analizi için her iki isim alanını da doldurun.
-        </div>
+        <div className={compatibilityStyles.emptyState}>{t.compatibility.emptyState}</div>
       )}
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Eraser } from "lucide-react";
+import { useLanguage } from "@/src/lib/i18n";
 import { analysisStyles } from "./analysisStyles";
 import { ebcedStyles } from "./ebcedStyles";
 
@@ -22,6 +23,7 @@ export function NameAnalyzerForm({
   onMotherNameChange,
   onCustomArabicChange,
 }: NameAnalyzerFormProps) {
+  const { t } = useLanguage();
   const [showCustomArabic, setShowCustomArabic] = useState(false);
 
   return (
@@ -31,13 +33,13 @@ export function NameAnalyzerForm({
       className={analysisStyles.form}
     >
       <h2 id="analyzer-form-heading" className="sr-only">
-        İsim ve Anne Adı Ebced Formu
+        {t.form.headingSr}
       </h2>
 
       <div className={analysisStyles.formGrid}>
         <div>
           <label htmlFor="person-name-input" className={ebcedStyles.label}>
-            Kişi Adı <span className="text-[#F3D98B]" aria-hidden="true">*</span>
+            {t.form.personNameLabel} <span className="text-[#F3D98B]" aria-hidden="true">*</span>
           </label>
           <input
             id="person-name-input"
@@ -49,18 +51,19 @@ export function NameAnalyzerForm({
             spellCheck={false}
             value={personName}
             onChange={(e) => onPersonNameChange(e.target.value)}
-            placeholder="Örn. Ahmet, Zeynep veya Ahmet Emre"
+            placeholder={t.form.personNamePlaceholder}
             aria-describedby="person-name-hint"
             className={ebcedStyles.input}
           />
           <p id="person-name-hint" className={analysisStyles.fieldHint}>
-            Birden fazla ad için arada boşluk bırakarak birlikte yazın. İsimler Osmanlıca imlâ sözlüğüyle otomatik eşleşir.
+            {t.form.personNameHint}
           </p>
         </div>
 
         <div>
           <label htmlFor="mother-name-input" className={ebcedStyles.label}>
-            Anne Adı <span className={analysisStyles.optionalHint}>(İsteğe bağlı)</span>
+            {t.form.motherNameLabel}{" "}
+            <span className={analysisStyles.optionalHint}>{t.form.optionalHint}</span>
           </label>
           <input
             id="mother-name-input"
@@ -71,12 +74,12 @@ export function NameAnalyzerForm({
             spellCheck={false}
             value={motherName}
             onChange={(e) => onMotherNameChange(e.target.value)}
-            placeholder="Örn. Fatma, Ayşe"
+            placeholder={t.form.motherNamePlaceholder}
             aria-describedby="mother-name-hint"
             className={ebcedStyles.input}
           />
           <p id="mother-name-hint" className={analysisStyles.fieldHint}>
-            İsterseniz geleneksel ebced toplamına anne adını da dahil edebilirsiniz.
+            {t.form.motherNameHint}
           </p>
         </div>
       </div>
@@ -88,15 +91,19 @@ export function NameAnalyzerForm({
           aria-expanded={showCustomArabic}
           className={analysisStyles.disclosureToggle}
         >
-          {showCustomArabic ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-          Osmanlıca / Arapça imlâyı elle düzenle
+          {showCustomArabic ? (
+            <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          {t.form.manualToggle}
         </button>
 
         {showCustomArabic && (
           <div className={analysisStyles.disclosureBox}>
             <div className={analysisStyles.disclosureHeader}>
               <label htmlFor="custom-arabic-input" className={analysisStyles.disclosureLabel}>
-                Özel Arapça / Osmanlıca Yazım (Kişi Adı yerine geçer)
+                {t.form.customArabicLabel}
               </label>
               {customArabic && (
                 <button
@@ -104,7 +111,7 @@ export function NameAnalyzerForm({
                   onClick={() => onCustomArabicChange("")}
                   className={analysisStyles.clearButton}
                 >
-                  <Eraser className="h-3 w-3" /> Temizle
+                  <Eraser className="h-3 w-3" aria-hidden="true" /> {t.form.clearButton}
                 </button>
               )}
             </div>
@@ -115,7 +122,7 @@ export function NameAnalyzerForm({
               dir="rtl"
               value={customArabic}
               onChange={(e) => onCustomArabicChange(e.target.value)}
-              placeholder="Örn. محمد veya عبرت"
+              placeholder={t.form.customArabicPlaceholder}
               className={`${ebcedStyles.input} ${analysisStyles.arabicInputExtra}`}
             />
           </div>

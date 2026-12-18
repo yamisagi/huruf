@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import type { ElementType } from "@/src/data/ebcedAlphabet";
 import type { ElementProfile } from "@/src/data/elementsAndSigns";
+import { useLanguage } from "@/src/lib/i18n";
 import { analysisStyles } from "./analysisStyles";
 import { ELEMENT_BADGE_STYLES, ebcedStyles } from "./ebcedStyles";
 
@@ -14,22 +15,25 @@ interface ElementBalanceCardProps {
 const ELEMENT_ORDER: ElementType[] = ["ates", "hava", "su", "toprak"];
 
 export function ElementBalanceCard({ dominantElement, percentages }: ElementBalanceCardProps) {
+  const { t } = useLanguage();
   const domStyle = ELEMENT_BADGE_STYLES[dominantElement.key];
 
   return (
     <div className={ebcedStyles.subCard}>
       <div className={analysisStyles.elementHeader}>
         <div>
-          <h3 className={analysisStyles.elementTitle}>Anâsır-ı Erbaa (Dört Unsur) Dengesi</h3>
+          <h3 className={analysisStyles.elementTitle}>{t.elements.sectionTitle}</h3>
           <p className={analysisStyles.elementSubtitle}>
-            Baskın tabiat:{" "}
+            {t.elements.dominantLabel}{" "}
             <span className={analysisStyles.elementDominant}>
-              {dominantElement.turkishName} ({dominantElement.classicalName})
+              {dominantElement.name} ({dominantElement.classicalName})
             </span>{" "}
             — {dominantElement.temperament}
           </p>
         </div>
-        <span className={`${analysisStyles.elementBadge} ${domStyle.badge}`}>{domStyle.label}</span>
+        <span className={`${analysisStyles.elementBadge} ${domStyle.badge}`}>
+          {t.elements[dominantElement.key].badge}
+        </span>
       </div>
 
       <div className={analysisStyles.elementGrid}>
@@ -39,8 +43,8 @@ export function ElementBalanceCard({ dominantElement, percentages }: ElementBala
           return (
             <div key={key} className={analysisStyles.elementItem}>
               <div className={analysisStyles.elementItemTop}>
-                <span className={analysisStyles.elementItemName}>{style.label.split(" ")[0]}</span>
-                <span className={analysisStyles.elementItemPct}>%{pct}</span>
+                <span className={analysisStyles.elementItemName}>{t.elements[key].short}</span>
+                <span className={analysisStyles.elementItemPct}>{t.elements.formatPercent(pct)}</span>
               </div>
               <div className={analysisStyles.elementTrack}>
                 <motion.div
@@ -57,15 +61,15 @@ export function ElementBalanceCard({ dominantElement, percentages }: ElementBala
 
       <div className={analysisStyles.elementCopyStack}>
         <p>
-          <strong className="text-[#F3D98B]">Mizaç Özeti:</strong> {dominantElement.summary}{" "}
-          {dominantElement.lifeImpact}
+          <strong className="text-[#F3D98B]">{t.elements.summaryLabel}</strong>{" "}
+          {dominantElement.summary} {dominantElement.lifeImpact}
         </p>
         <p>
-          <strong className="text-[#F3D98B]">Hayat &amp; İlişki Yansıması:</strong>{" "}
+          <strong className="text-[#F3D98B]">{t.elements.lifeImpactLabel}</strong>{" "}
           {dominantElement.careerAndRelations}
         </p>
         <p className={analysisStyles.elementAdviceBox}>
-          <strong className="text-[#F3D98B]">Dengeleme Önerisi:</strong>{" "}
+          <strong className="text-[#F3D98B]">{t.elements.balancingAdviceLabel}</strong>{" "}
           {dominantElement.balancingAdvice}
         </p>
       </div>

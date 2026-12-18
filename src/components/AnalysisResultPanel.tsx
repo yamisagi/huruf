@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { CheckCircle2, Info, Sparkles } from "lucide-react";
 import type { PersonAnalysisResult } from "@/src/lib/ebcedEngine";
+import { useLanguage } from "@/src/lib/i18n";
 import { analysisStyles } from "./analysisStyles";
 import { ELEMENT_BADGE_STYLES } from "./ebcedStyles";
 import { ElementBalanceCard } from "./ElementBalanceCard";
@@ -11,15 +12,17 @@ import { LetterBreakdownStrip } from "./LetterBreakdownStrip";
 
 interface AnalysisResultPanelProps {
   result: PersonAnalysisResult | null;
+  onCustomArabicChange?: (val: string) => void;
 }
 
-export function AnalysisResultPanel({ result }: AnalysisResultPanelProps) {
+export function AnalysisResultPanel({
+  result,
+  onCustomArabicChange,
+}: AnalysisResultPanelProps) {
+  const { t } = useLanguage();
+
   if (!result) {
-    return (
-      <div className={analysisStyles.emptyState}>
-        Analiz görmek için yukarıya bir isim yazın veya örneklerden birini seçin.
-      </div>
-    );
+    return <div className={analysisStyles.emptyState}>{t.analysis.emptyState}</div>;
   }
 
   const elementStyle = ELEMENT_BADGE_STYLES[result.dominantElement.key];
@@ -36,14 +39,14 @@ export function AnalysisResultPanel({ result }: AnalysisResultPanelProps) {
       <div className={analysisStyles.summaryCard}>
         <div className={analysisStyles.summaryLeft}>
           <div className={analysisStyles.summaryBadgeRow}>
-            <span className={analysisStyles.summaryEyebrow}>Osmanlıca İmlâ</span>
+            <span className={analysisStyles.summaryEyebrow}>{t.analysis.orthographyEyebrow}</span>
             {result.person.isCurated ? (
               <span className={analysisStyles.curatedBadge}>
-                <CheckCircle2 className="h-3 w-3" /> Sözlükten Doğrulanmış İmlâ
+                <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> {t.analysis.curatedBadge}
               </span>
             ) : (
               <span className={analysisStyles.phoneticBadge}>
-                <Info className="h-3 w-3" /> Fonetik Kural Çevirisi
+                <Info className="h-3 w-3" aria-hidden="true" /> {t.analysis.phoneticBadge}
               </span>
             )}
           </div>
@@ -55,21 +58,21 @@ export function AnalysisResultPanel({ result }: AnalysisResultPanelProps) {
             </p>
             <span className={analysisStyles.personSubtext}>
               {result.personName}
-              {result.motherName ? ` (Anne: ${result.motherName})` : ""}
+              {result.motherName ? ` (${t.analysis.motherPrefix}: ${result.motherName})` : ""}
             </span>
           </div>
         </div>
 
         <div className={analysisStyles.scoreBox}>
           <div className={analysisStyles.scoreTopRow}>
-            <span className={analysisStyles.scoreLabel}>Ebced-i Kebîr</span>
+            <span className={analysisStyles.scoreLabel}>{t.analysis.ebcedKebirLabel}</span>
             <Sparkles className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
           </div>
           <div className={analysisStyles.scoreValue}>{result.combinedTotal}</div>
           <div className={analysisStyles.signRow}>
-            <span className={analysisStyles.signLabel}>Ebced-i Sağîr:</span>
+            <span className={analysisStyles.signLabel}>{t.analysis.ebcedSagirLabel}</span>
             <span className={`${analysisStyles.signBadge} ${elementStyle.badge}`}>
-              {result.ebcedSagir} · {result.letterCount} Harf
+              {result.ebcedSagir} · {result.letterCount} {t.analysis.letterCountUnit}
             </span>
           </div>
         </div>
@@ -77,23 +80,35 @@ export function AnalysisResultPanel({ result }: AnalysisResultPanelProps) {
 
       <div className={analysisStyles.signNote}>
         <strong className="text-[#F3D98B]">
-          Hüsn-i İsim &amp; Ahlâkî Tefekkür — {result.wisdomNote.title} ({result.wisdomNote.moralTheme}):
+          {t.analysis.wisdomPrefix} — {result.wisdomNote.title} ({result.wisdomNote.moralTheme}):
         </strong>{" "}
         {result.wisdomNote.reflection}{" "}
         <span className={analysisStyles.signModuloHint}>
-          (Ebced-i Sağîr: {result.ebcedSagir} · İsimlerin gerçek değeri güzel manâ ve güzel ahlâk temennisindedir.)
+          ({t.analysis.ebcedSagirLabel} {result.ebcedSagir} · {t.analysis.moralReflectionHint})
         </span>
       </div>
 
       <LetterBreakdownStrip
-        title="Kişi Adı Harf Dökümü"
+        title={t.analysis.personBreakdownTitle}
         arabic={result.person.arabic}
         total={result.person.total}
         letters={result.person.letters}
+        onReplaceLetter={
+          onCustomArabicChange
+            ? (sourceIndex, newChar) => {
+                const cleaned = result.person.arabic.replace(/[\u064B-\u065F\u0670\u0640]/g, "");
+                const chars = Array.from(cleaned);
+                if (sourceIndex >= 0 && sourceIndex < chars.length) {
+                  chars[sourceIndex] = newChar;
+                  onCustomArabicChange(chars.join(""));
+                }
+              }
+            : undefined
+        }
       />
       {result.mother && (
         <LetterBreakdownStrip
-          title="Anne Adı Harf Dökümü"
+          title={t.analysis.motherBreakdownTitle}
           arabic={result.mother.arabic}
           total={result.mother.total}
           letters={result.mother.letters}

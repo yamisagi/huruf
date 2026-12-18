@@ -1,5 +1,6 @@
 export const heroStyles = {
-  header: "relative overflow-hidden border-b border-[#D4AF37]/15 pt-10 pb-12 sm:pt-14 sm:pb-16",
+  header: "relative overflow-hidden border-b border-[#D4AF37]/15 pt-6 pb-12 sm:pt-8 sm:pb-16",
+  topBar: "mb-4 flex justify-end sm:mb-2",
   content: "flex flex-col items-center text-center",
   emblem:
     "mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#D4AF37]/35 bg-[#0D1322] shadow-[0_0_30px_rgba(212,175,55,0.2)]",

@@ -5,12 +5,13 @@ import {
   type ElementType,
 } from "@/src/data/ebcedAlphabet";
 import {
-  CLASSICAL_WISDOM_NOTES,
-  ELEMENT_PROFILES,
+  getClassicalWisdomNote,
+  getElementProfile,
   type ClassicalWisdomNote,
   type ElementProfile,
 } from "@/src/data/elementsAndSigns";
-import { ESMAUL_HUSNA, type EsmaEntry } from "@/src/data/esmaulHusna";
+import { getEsmaulHusna, type EsmaEntry } from "@/src/data/esmaulHusna";
+import type { Language } from "@/src/lib/i18n";
 import { transliterateToOttoman } from "./ottomanTransliteration";
 
 export interface LetterBreakdown {
@@ -18,6 +19,7 @@ export interface LetterBreakdown {
   name: string;
   value: number;
   element: ElementType;
+  sourceIndex: number;
 }
 
 export interface TextEbcedBreakdown {
@@ -61,19 +63,33 @@ export function analyzeArabicLetters(arabic: string): TextEbcedBreakdown {
   const elementCounts: Record<ElementType, number> = { ates: 0, hava: 0, su: 0, toprak: 0 };
   let total = 0;
 
-  for (const rawChar of cleaned) {
+  const chars = Array.from(cleaned);
+  for (let i = 0; i < chars.length; i++) {
+    const rawChar = chars[i];
     if (/\s/.test(rawChar)) continue;
     const normalized = ARABIC_CHAR_NORMALIZATION[rawChar] ?? rawChar;
     const std = LETTER_LOOKUP.get(normalized);
     if (std) {
-      letters.push({ char: rawChar, name: std.name, value: std.value, element: std.element });
+      letters.push({
+        char: rawChar,
+        name: std.name,
+        value: std.value,
+        element: std.element,
+        sourceIndex: i,
+      });
       total += std.value;
       elementCounts[std.element] += 1;
       continue;
     }
     const ext = OTTOMAN_EXTENSIONS[normalized];
     if (ext) {
-      letters.push({ char: rawChar, name: ext.name, value: ext.value, element: ext.element });
+      letters.push({
+        char: rawChar,
+        name: ext.name,
+        value: ext.value,
+        element: ext.element,
+        sourceIndex: i,
+      });
       total += ext.value;
       elementCounts[ext.element] += 1;
     }
@@ -99,17 +115,18 @@ export function computeEbcedSagir(total: number): number {
 export function analyzePerson(
   personName: string,
   motherName = "",
-  customArabic = ""
+  customArabic = "",
+  lang: Language = "tr"
 ): PersonAnalysisResult {
   const personSource = customArabic.trim()
     ? { arabic: customArabic.trim(), isCurated: true }
-    : transliterateToOttoman(personName);
+    : transliterateToOttoman(personName, lang);
   const person = { ...analyzeArabicLetters(personSource.arabic), isCurated: personSource.isCurated };
 
   const motherTrimmed = motherName.trim();
   let mother: TextEbcedBreakdown | null = null;
   if (motherTrimmed) {
-    const motherSource = transliterateToOttoman(motherTrimmed);
+    const motherSource = transliterateToOttoman(motherTrimmed, lang);
     mother = { ...analyzeArabicLetters(motherSource.arabic), isCurated: motherSource.isCurated };
   }
 
@@ -135,7 +152,7 @@ export function analyzePerson(
   const dominantKey = (Object.keys(combinedCounts) as ElementType[]).reduce((a, b) =>
     combinedCounts[a] >= combinedCounts[b] ? a : b
   );
-  const nearestEsmas = [...ESMAUL_HUSNA]
+  const nearestEsmas = getEsmaulHusna(lang)
     .sort((a, b) => Math.abs(a.ebced - combinedTotal) - Math.abs(b.ebced - combinedTotal))
     .slice(0, 2);
 
@@ -149,16 +166,20 @@ export function analyzePerson(
     combinedTotal,
     ebcedSagir: computeEbcedSagir(combinedTotal),
     letterCount,
-    dominantElement: ELEMENT_PROFILES[dominantKey],
-    wisdomNote: CLASSICAL_WISDOM_NOTES[dominantKey],
+    dominantElement: getElementProfile(dominantKey, lang),
+    wisdomNote: getClassicalWisdomNote(dominantKey, lang),
     elementPercentages,
     nearestEsmas,
   };
 }
 
-export function compareTwoNames(nameA: string, nameB: string): CompatibilityResult {
-  const analysisA = analyzePerson(nameA);
-  const analysisB = analyzePerson(nameB);
+export function compareTwoNames(
+  nameA: string,
+  nameB: string,
+  lang: Language = "tr"
+): CompatibilityResult {
+  const analysisA = analyzePerson(nameA, "", "", lang);
+  const analysisB = analyzePerson(nameB, "", "", lang);
   const combinedTotal = analysisA.combinedTotal + analysisB.combinedTotal;
   const combinedEbcedSagir = computeEbcedSagir(combinedTotal);
 
@@ -167,26 +188,40 @@ export function compareTwoNames(nameA: string, nameB: string): CompatibilityResu
   const pair = [elA, elB].sort().join("-");
 
   let harmonyScore = 76;
-  let harmonyTier = "Dengeleyici Uyum";
+  let harmonyTier = lang === "tr" ? "Dengeleyici Uyum" : "Balancing Harmony";
   let summary =
-    "İki isim farklı mizaç yönlerini bir araya getirerek birbirinin kör noktalarını tamamlayan dengeli bir akış oluşturuyor.";
+    lang === "tr"
+      ? "İki isim farklı mizaç yönlerini bir araya getirerek birbirinin kör noktalarını tamamlayan dengeli bir akış oluşturuyor."
+      : "These two names bring distinct temperaments together, creating a balanced flow where each complements the other's blind spots.";
 
   if (elA === elB) {
     harmonyScore = 88;
-    harmonyTier = "Güçlü Benzerlik";
-    summary = `Her iki isimde de ${analysisA.dominantElement.turkishName} unsuru baskın. Ortak tempo ve benzer hayata bakış açısı sayesinde hızlı anlaşma potansiyeli taşır.`;
+    harmonyTier = lang === "tr" ? "Güçlü Benzerlik" : "Strong Affinity";
+    summary =
+      lang === "tr"
+        ? `Her iki isimde de ${analysisA.dominantElement.name} unsuru baskın. Ortak tempo ve benzer hayata bakış açısı sayesinde hızlı anlaşma potansiyeli taşır.`
+        : `Both names share a dominant ${analysisA.dominantElement.name} element. A common pace and shared outlook foster quick, natural understanding.`;
   } else if (pair === "ates-hava" || pair === "su-toprak") {
     harmonyScore = 92;
-    harmonyTier = "Yüksek Uyum";
-    summary =
-      pair === "ates-hava"
-        ? "Ateş ve Hava unsurlarının birlikteliği yüksek motivasyon, canlı iletişim ve ortak üretim enerjisi doğurur."
-        : "Su ve Toprak unsurlarının birlikteliği derin güven, sadakat ve birbirini besleyen sakin bir güç oluşturur.";
+    harmonyTier = lang === "tr" ? "Yüksek Uyum" : "High Harmony";
+    if (lang === "tr") {
+      summary =
+        pair === "ates-hava"
+          ? "Ateş ve Hava unsurlarının birlikteliği yüksek motivasyon, canlı iletişim ve ortak üretim enerjisi doğurur."
+          : "Su ve Toprak unsurlarının birlikteliği derin güven, sadakat ve birbirini besleyen sakin bir güç oluşturur.";
+    } else {
+      summary =
+        pair === "ates-hava"
+          ? "The pairing of Fire and Air generates high motivation, lively communication, and shared creative momentum."
+          : "The pairing of Water and Earth nurtures deep trust, steadfast loyalty, and a calm, mutually sustaining strength.";
+    }
   } else if (pair === "ates-su" || pair === "hava-toprak") {
     harmonyScore = 68;
-    harmonyTier = "Dinamik ve Dönüştürücü";
+    harmonyTier = lang === "tr" ? "Dinamik ve Dönüştürücü" : "Dynamic & Transformative";
     summary =
-      "Farklı önceliklere sahip iki tabiat bir arada: biri hız ve yenilik isterken diğeri derinlik veya temkin arar; bilinçli iletişimle büyük olgunluk kazandırır.";
+      lang === "tr"
+        ? "Farklı önceliklere sahip iki tabiat bir arada: biri hız ve yenilik isterken diğeri derinlik veya temkin arar; bilinçli iletişimle büyük olgunluk kazandırır."
+        : "Two temperaments with contrasting priorities meet here: one seeks momentum and novelty while the other values depth or caution—through mindful dialogue, this contrast yields maturity.";
   }
 
   return {
