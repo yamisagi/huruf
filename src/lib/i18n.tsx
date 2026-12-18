@@ -14,11 +14,12 @@ import { translations, type TranslationDictionary } from "@/src/data/translation
 export type Language = "tr" | "en";
 
 const STORAGE_KEY = "huruf-lang";
-const GEO_COOKIE_KEY = "huruf-geo-lang";
+const GEO_SESSION_KEY = "huruf-geo-lang";
 const DEFAULT_LANGUAGE: Language = "tr";
 
 const listeners = new Set<() => void>();
 let inMemoryLanguage: Language | null = null;
+let geoLookupStarted = false;
 
 function emitLanguageChange() {
   for (const listener of listeners) {
@@ -48,18 +49,22 @@ function subscribe(listener: () => void) {
   };
 }
 
-function readCookie(name: string): string | null {
-  if (typeof document === "undefined") return null;
-  const prefix = `${name}=`;
-  for (const rawPart of document.cookie.split(";")) {
-    const part = rawPart.trim();
-    if (part.startsWith(prefix)) {
-      try {
-        return decodeURIComponent(part.slice(prefix.length));
-      } catch {
-        return part.slice(prefix.length);
-      }
-    }
+function getManualLanguage(): Language | null {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "tr" || stored === "en") return stored;
+  } catch {
+    // Ignore storage read errors in restricted browsing contexts
+  }
+  return null;
+}
+
+function getGeoSessionLanguage(): Language | null {
+  try {
+    const cached = window.sessionStorage.getItem(GEO_SESSION_KEY);
+    if (cached === "tr" || cached === "en") return cached;
+  } catch {
+    // Ignore storage read errors in restricted browsing contexts
   }
   return null;
 }
@@ -70,20 +75,12 @@ function getSnapshot(): Language {
   }
 
   // 1. User's explicit choice in localStorage takes precedence
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "tr" || stored === "en") {
-      return stored;
-    }
-  } catch {
-    // Ignore storage read errors in restricted browsing contexts
-  }
+  const manual = getManualLanguage();
+  if (manual) return manual;
 
-  // 2. Geo-detected cookie set by proxy.ts
-  const geoCookie = readCookie(GEO_COOKIE_KEY);
-  if (geoCookie === "tr" || geoCookie === "en") {
-    return geoCookie;
-  }
+  // 2. Cached client-side IP country detection result
+  const geo = getGeoSessionLanguage();
+  if (geo) return geo;
 
   // 3. Browser navigator language fallback
   if (typeof navigator !== "undefined" && navigator.language) {
@@ -121,6 +118,43 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // Lightweight client-side IP country lookup for static hosting (GitHub Pages)
+  useEffect(() => {
+    if (geoLookupStarted) return;
+    if (getManualLanguage() || getGeoSessionLanguage()) return;
+    geoLookupStarted = true;
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 2500);
+
+    fetch("https://api.country.is/", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { country?: string } | null) => {
+        if (!data?.country || getManualLanguage()) return;
+        const detected: Language = data.country.toUpperCase() === "TR" ? "tr" : "en";
+        try {
+          window.sessionStorage.setItem(GEO_SESSION_KEY, detected);
+        } catch {
+          // Ignore storage write errors
+        }
+        if (detected !== getSnapshot()) {
+          inMemoryLanguage = detected;
+          emitLanguageChange();
+        }
+      })
+      .catch(() => {
+        // Silently fall back to navigator.language if offline or blocked
+      })
+      .finally(() => {
+        window.clearTimeout(timeoutId);
+      });
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, []);
 
   const value = useMemo<LanguageContextValue>(
     () => ({

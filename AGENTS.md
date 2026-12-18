@@ -4,14 +4,14 @@
 Historically grounded bilingual (**TR / EN**) web application for **Ebced-i Kebîr** (Abjad al-Kabīr) calculation, **Ebced-i Sağîr**, **Anâsır-ı Erbaa** (Four Elements) temperament analysis, **Hüsn-i İsim** moral reflection, and **Esmâü'l-Hüsnâ** resonance, styled in a **Midnight Ink & Gold Leaf** (`Koyu Gece & Altın Varak`) aesthetic. Strictly cultural/literary — no Yıldızname, astrology, or fortune-telling.
 
 ## Architecture
-- `proxy.ts`: Next.js 16 proxy detecting visitor country via `x-vercel-ip-country` (`TR` -> `tr`, others -> `en`, local fallback via `accept-language`) and setting `huruf-geo-lang` cookie without breaking `cacheComponents: true`.
-- `app/`: Next.js App Router (`layout.tsx`, `page.tsx`, `not-found.tsx`, `globals.css`) wrapped in `<LanguageProvider>` with `@vercel/analytics/next` (`<Analytics />`).
+- `next.config.ts`: Static export (`output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`) with automatic `basePath: "/huruf"` on GitHub Actions (`NEXT_PUBLIC_BASE_PATH` overrideable for custom domains).
+- `app/`: Next.js App Router (`layout.tsx`, `page.tsx`, `not-found.tsx`, `globals.css`) wrapped in `<LanguageProvider>`.
 - `src/data/`: Single source of truth for `ebcedAlphabet.ts` (28 classical letters + Ottoman extensions `پ چ ژ گ ڭ`), `nameDictionary.ts` (~225 compact curated TR/AR/EN names), `nameInspirations.ts` (curated single/double name pool with bilingual meanings & gender-aware balancing), `elementsAndSigns.ts` (localized `tr`/`en` element profiles & classical moral notes), `esmaulHusna.ts` (localized `tr`/`en`), and `translations.ts` (`tr`/`en` UI dictionary).
-- `src/lib/`: `ebcedEngine.ts` (pure calculation engine with `sourceIndex` tracking & `lang` support), `ottomanTransliteration.ts` (2-tier canonicalizer + TR/EN phonetic engine + `AMBIGUOUS_LETTER_GROUPS`), `i18n.tsx` (`localStorage` -> `huruf-geo-lang` cookie -> `navigator.language`), `fonts.ts`, `metadata.ts`.
+- `src/lib/`: `ebcedEngine.ts` (pure calculation engine with `sourceIndex` tracking & `lang` support), `ottomanTransliteration.ts` (2-tier canonicalizer + TR/EN phonetic engine + `AMBIGUOUS_LETTER_GROUPS`), `i18n.tsx` (`localStorage` -> `sessionStorage` client IP country via `api.country.is` -> `navigator.language`), `fonts.ts`, `metadata.ts`.
 - `src/hooks/`: `useEbcedAnalysis.ts` (client state + memoized localized calculations).
 - `src/components/`: Modular UI components (`HeroHeader.tsx`, `LanguageSwitcher.tsx`, `EbcedWorkspace.tsx`, `InspirationStudio.tsx`, `NameAnalyzerForm.tsx`, `AnalysisResultPanel.tsx`, `LetterBreakdownStrip.tsx` with 1-click ambiguous letter picker, `ElementBalanceCard.tsx`, `EsmaResonanceCard.tsx`, `CompatibilityPanel.tsx`, `EbcedReferenceSection.tsx`, `SiteFooter.tsx`) with feature-scoped `as const` style dictionaries.
 - `scripts/benchmark-transliteration.mjs`: 74-case TR/EN/EU accuracy & performance benchmark.
-- Infra & Deploy: `.vercelignore` (excludes `AGENTS.md`), `vercel.json` (`ignoreCommand` skips `[skip ci]` on non-`main` branches), `postcss.config.mjs` (`@tailwindcss/postcss` for Webpack fallback alongside `@tailwindcss/turbopack`).
+- Infra & Deploy: `.github/workflows/deploy-pages.yml` (deploys static `./out` to GitHub Pages on `main`), `public/.nojekyll` (preserves `_next/` static assets on GitHub Pages), `postcss.config.mjs` (`@tailwindcss/postcss` for Webpack fallback alongside `@tailwindcss/turbopack`).
 
 ## Ebced Orthography Rules
 - Calculations strictly follow **Ebced-i Kebîr** (1–1000) based on **Ottoman/Arabic orthography**, never arbitrary Latin letter values.
