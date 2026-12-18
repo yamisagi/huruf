@@ -7,19 +7,43 @@ import {
   type CompatibilityResult,
   type PersonAnalysisResult,
 } from "@/src/lib/ebcedEngine";
-import { useLanguage } from "@/src/lib/i18n";
+import { useLanguage, type Language } from "@/src/lib/i18n";
 
 export type WorkspaceTab = "analysis" | "compatibility";
+
+const DEFAULT_NAMES: Record<
+  Language,
+  { person: string; mother: string; nameA: string; nameB: string }
+> = {
+  tr: {
+    person: "Ahmet",
+    mother: "Fatma",
+    nameA: "Yusuf",
+    nameB: "Zeynep",
+  },
+  en: {
+    person: "Maya",
+    mother: "Clara",
+    nameA: "Noah",
+    nameB: "Maya",
+  },
+};
 
 export function useEbcedAnalysis() {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("analysis");
-  const [personName, setPersonName] = useState("Ahmet");
-  const [motherName, setMotherName] = useState("Fatma");
+  const [personNameOverride, setPersonNameOverride] = useState<string | null>(null);
+  const [motherNameOverride, setMotherNameOverride] = useState<string | null>(null);
   const [customArabic, setCustomArabic] = useState("");
 
-  const [nameA, setNameA] = useState("Yusuf");
-  const [nameB, setNameB] = useState("Zeynep");
+  const [nameAOverride, setNameAOverride] = useState<string | null>(null);
+  const [nameBOverride, setNameBOverride] = useState<string | null>(null);
+
+  const defaults = DEFAULT_NAMES[lang];
+  const personName = personNameOverride ?? defaults.person;
+  const motherName = motherNameOverride ?? defaults.mother;
+  const nameA = nameAOverride ?? defaults.nameA;
+  const nameB = nameBOverride ?? defaults.nameB;
 
   const analysisResult: PersonAnalysisResult | null = useMemo(() => {
     if (!personName.trim() && !customArabic.trim()) return null;
@@ -32,13 +56,13 @@ export function useEbcedAnalysis() {
   }, [nameA, nameB, lang]);
 
   const handlePersonNameChange = (name: string) => {
-    setPersonName(name);
+    setPersonNameOverride(name);
     setCustomArabic("");
   };
 
   const applyInspirationName = (name: string) => {
     setActiveTab("analysis");
-    setPersonName(name);
+    setPersonNameOverride(name);
     setCustomArabic("");
   };
 
@@ -48,13 +72,13 @@ export function useEbcedAnalysis() {
     personName,
     setPersonName: handlePersonNameChange,
     motherName,
-    setMotherName,
+    setMotherName: setMotherNameOverride,
     customArabic,
     setCustomArabic,
     nameA,
-    setNameA,
+    setNameA: setNameAOverride,
     nameB,
-    setNameB,
+    setNameB: setNameBOverride,
     analysisResult,
     compatibilityResult,
     applyInspirationName,

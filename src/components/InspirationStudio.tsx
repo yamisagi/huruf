@@ -9,7 +9,7 @@ import {
   findWeakestElement,
   getBalancingSecondNameSuggestions,
   getEnrichedInspirations,
-  STARTER_FIRST_NAMES,
+  STARTER_FIRST_NAMES_BY_LANG,
   type BalancerGenderFilter,
   type EnrichedNameInspiration,
   type InspirationCategory,
@@ -317,7 +317,7 @@ export function InspirationStudio({
 
           <div className={studioStyles.starterRow}>
             <span className={studioStyles.starterLabel}>{t.studio.starterLabel}</span>
-            {STARTER_FIRST_NAMES.map((starter) => {
+            {STARTER_FIRST_NAMES_BY_LANG[lang].map((starter) => {
               const isCurrentFirst =
                 firstWord.toLocaleLowerCase("tr-TR") ===
                 starter.toLocaleLowerCase("tr-TR");

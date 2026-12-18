@@ -30,16 +30,30 @@ export interface BalancingSecondNameSuggestion {
   secondTotal: number;
 }
 
-export const STARTER_FIRST_NAMES: readonly string[] = [
-  "Ahmet",
-  "Zeynep",
-  "Yusuf",
-  "Meryem",
-  "Ömer",
-  "Elif",
-  "Selim",
-  "Defne",
-];
+export const STARTER_FIRST_NAMES_BY_LANG: Record<Language, readonly string[]> = {
+  tr: [
+    "Ahmet",
+    "Zeynep",
+    "Yusuf",
+    "Meryem",
+    "Ömer",
+    "Elif",
+    "Selim",
+    "Defne",
+  ],
+  en: [
+    "Maya",
+    "Liam",
+    "Clara",
+    "Noah",
+    "Sophia",
+    "Oliver",
+    "Elena",
+    "Adam",
+  ],
+};
+
+export const STARTER_FIRST_NAMES: readonly string[] = STARTER_FIRST_NAMES_BY_LANG.tr;
 
 export const NAME_INSPIRATIONS: readonly CuratedNameInspiration[] = [
   // Double-name pairings
@@ -572,6 +586,455 @@ export const NAME_INSPIRATIONS: readonly CuratedNameInspiration[] = [
   },
 ];
 
+export const NAME_INSPIRATIONS_EN: readonly CuratedNameInspiration[] = [
+  // Double-name pairings
+  {
+    name: "Oliver James",
+    category: "double",
+    gender: "male",
+    meaning: {
+      tr: "Barışçıl zarafet, sebat ve köklü asalet",
+      en: "Peaceful olive branch paired with steadfast resolve",
+    },
+  },
+  {
+    name: "Clara Rose",
+    category: "double",
+    gender: "female",
+    meaning: {
+      tr: "Berrak ışık ve zamansız zarafet",
+      en: "Radiant clarity paired with timeless grace",
+    },
+  },
+  {
+    name: "Noah Gabriel",
+    category: "double",
+    gender: "male",
+    meaning: {
+      tr: "Sükûnet, sabır ve ilham veren metanet",
+      en: "Serene endurance paired with inspired strength",
+    },
+  },
+  {
+    name: "Maya Grace",
+    category: "double",
+    gender: "female",
+    meaning: {
+      tr: "Hayat pınarı, incelik ve lütufkâr duruş",
+      en: "Spring of vitality paired with effortless elegance",
+    },
+  },
+  {
+    name: "Liam Alexander",
+    category: "double",
+    gender: "male",
+    meaning: {
+      tr: "Kararlı koruyucu, yüksek irade ve öncülük",
+      en: "Resolute protector with bold vision and poise",
+    },
+  },
+  {
+    name: "Sophia Claire",
+    category: "double",
+    gender: "female",
+    meaning: {
+      tr: "Hikmet, duruluk ve aydınlık zihin",
+      en: "Classical wisdom paired with luminous clarity",
+    },
+  },
+
+  // Literary & classical inspirations
+  {
+    name: "Solomon",
+    category: "literary",
+    gender: "male",
+    meaning: {
+      tr: "Hikmet, barış ve ölçülü liderlik timsali",
+      en: "Classical emblem of wisdom, peace, and discernment",
+    },
+  },
+  {
+    name: "Dante",
+    category: "literary",
+    gender: "male",
+    meaning: {
+      tr: "Kalıcı, dirençli ve edebî derinlik sahibi",
+      en: "Enduring spirit of poetic vision and depth",
+    },
+  },
+  {
+    name: "Elias",
+    category: "literary",
+    gender: "male",
+    meaning: {
+      tr: "Yüksek sebat, berrak inanç ve dingin güç",
+      en: "Steadfast conviction, clarity, and quiet strength",
+    },
+  },
+  {
+    name: "Julian",
+    category: "literary",
+    gender: "male",
+    meaning: {
+      tr: "Daimî gençlik, incelik ve klasik zarafet",
+      en: "Youthful vitality with classical refinement",
+    },
+  },
+  {
+    name: "Aurora",
+    category: "literary",
+    gender: "female",
+    meaning: {
+      tr: "Şafak vakti, yeni başlangıç ve umut ışığı",
+      en: "First light of dawn symbolizing renewal and hope",
+    },
+  },
+  {
+    name: "Aurelia",
+    category: "literary",
+    gender: "female",
+    meaning: {
+      tr: "Altın parıltı, asalet ve sıcak ihtişam",
+      en: "Golden radiance, nobility, and warm poise",
+    },
+  },
+  {
+    name: "Iris",
+    category: "literary",
+    gender: "female",
+    meaning: {
+      tr: "Gökkuşağı köprüsü, zarafet ve ilham elçisi",
+      en: "Rainbow bridge of harmony, color, and inspiration",
+    },
+  },
+  {
+    name: "Eve",
+    category: "literary",
+    gender: "female",
+    meaning: {
+      tr: "Hayat nefesi, canlılık ve başlangıç enerjisi",
+      en: "Breath of life, vitality, and primal grace",
+    },
+  },
+
+  // Classic single names (global pool covering all four elements & both genders)
+  {
+    name: "Liam",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Sarsılmaz irade ve güven veren koruyucu",
+      en: "Strong-willed guardian with steady devotion",
+    },
+  },
+  {
+    name: "Noah",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Huzur, sabır ve yenilenme timsali",
+      en: "Rest, patience, and calm renewal",
+    },
+  },
+  {
+    name: "Oliver",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Zeytin dalı; barış, denge ve bereket",
+      en: "Olive tree symbolizing peace, balance, and abundance",
+    },
+  },
+  {
+    name: "Adam",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Toprağın köklü asaleti ve ilk insan hikmeti",
+      en: "Grounded nobility rooted in earth and origin",
+    },
+  },
+  {
+    name: "David",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Sevilen, gönlü zengin ve cesur önder",
+      en: "Beloved, courageous, and deeply heartfelt",
+    },
+  },
+  {
+    name: "Daniel",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Adalet duygusu, hikmet ve ince muhakeme",
+      en: "Guided by justice, wisdom, and clear judgment",
+    },
+  },
+  {
+    name: "Gabriel",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "İlahî güç, berrak söz ve yüksek himmet",
+      en: "Strength of spirit, clarity, and noble counsel",
+    },
+  },
+  {
+    name: "Joseph",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Bereket, sabır ve yüksek ahlâk nişanesi",
+      en: "Abundance, patience, and admirable integrity",
+    },
+  },
+  {
+    name: "Leo",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Aslan yürekli cesaret ve doğal liderlik",
+      en: "Lion-hearted courage and natural warmth",
+    },
+  },
+  {
+    name: "Theo",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Kıymetli armağan, berrak akıl ve nezaket",
+      en: "Precious gift with thoughtful clarity and charm",
+    },
+  },
+  {
+    name: "Lucas",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Işık getiren, aydınlık ve ferah tabiat",
+      en: "Bringer of light, clarity, and gentle warmth",
+    },
+  },
+  {
+    name: "Ethan",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Sağlam, güvenilir ve sebatkâr duruş",
+      en: "Steadfast, enduring, and quietly resilient",
+    },
+  },
+  {
+    name: "James",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Klasik vakar, kararlılık ve vefa",
+      en: "Timeless poise, resolve, and loyal character",
+    },
+  },
+  {
+    name: "Henry",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Yuva kuran, sorumluluk sahibi ve vakur",
+      en: "Steadfast steward of home, duty, and grace",
+    },
+  },
+  {
+    name: "Arthur",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Asil, cesur ve ilkeli önderlik",
+      en: "Noble, chivalrous, and principled leadership",
+    },
+  },
+  {
+    name: "Aaron",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Yüce dağ gibi vakur, aydınlık ve bilge",
+      en: "Exalted, eloquent, and steadfast as a mountain",
+    },
+  },
+  {
+    name: "Isaac",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "Neşe, gönül ferahlığı ve sıcak tebessüm",
+      en: "Joyful spirit, warmth, and light-hearted grace",
+    },
+  },
+  {
+    name: "Samuel",
+    category: "classic",
+    gender: "male",
+    meaning: {
+      tr: "İçten dinleyen, ölçülü ve hikmet sahibi",
+      en: "Attentive wisdom, sincerity, and moral clarity",
+    },
+  },
+  {
+    name: "Maya",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Berrak su kaynağı, yaratıcılık ve canlılık",
+      en: "Clear spring of water, creativity, and vitality",
+    },
+  },
+  {
+    name: "Clara",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Parlak, duru ve aydınlık gönüllü",
+      en: "Bright, clear-hearted, and luminous",
+    },
+  },
+  {
+    name: "Sophia",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Derin hikmet, zarafet ve incelikli anlayış",
+      en: "Timeless wisdom, poise, and refined insight",
+    },
+  },
+  {
+    name: "Elena",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Parıldayan ışık, zarif duruş ve sıcaklık",
+      en: "Shining light, graceful presence, and warmth",
+    },
+  },
+  {
+    name: "Grace",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Lütuf, incelik ve dingin zarafet",
+      en: "Elegance, kindness, and composed harmony",
+    },
+  },
+  {
+    name: "Alice",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Soylu tabiat, merak ve berrak zihin",
+      en: "Noble nature with curiosity and bright spirit",
+    },
+  },
+  {
+    name: "Rose",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Gül zarafeti, sevgi ve kalıcı güzellik",
+      en: "Classic emblem of beauty, devotion, and poise",
+    },
+  },
+  {
+    name: "Hannah",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Şefkat, merhamet ve zarif lütuf",
+      en: "Compassion, favor, and gentle warmth",
+    },
+  },
+  {
+    name: "Sarah",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Asil hanımefendi, vakar ve cömertlik",
+      en: "Noble-hearted, dignified, and gracious",
+    },
+  },
+  {
+    name: "Mary",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Dingin adanmışlık, saf sevgi ve vakar",
+      en: "Serene devotion, beloved grace, and poise",
+    },
+  },
+  {
+    name: "Olivia",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Barış, uyum ve taze canlılık",
+      en: "Peaceful olive branch of harmony and grace",
+    },
+  },
+  {
+    name: "Emma",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Bütünlük, kapsayıcı sevgi ve dingin güç",
+      en: "Wholeness, warmth, and quietly grounded strength",
+    },
+  },
+  {
+    name: "Chloe",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Taze filiz, bahar canlılığı ve neşe",
+      en: "Blooming freshness, spring vitality, and joy",
+    },
+  },
+  {
+    name: "Nora",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Onur, berrak ışık ve sade zarafet",
+      en: "Honor, quiet radiance, and understated elegance",
+    },
+  },
+  {
+    name: "Lina",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Yumuşaklık, nezaket ve ince zarafet",
+      en: "Tenderness, courtesy, and delicate grace",
+    },
+  },
+  {
+    name: "Zoe",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Hayat dolu enerji, neşe ve parlaklık",
+      en: "Radiant life force, vibrancy, and spirit",
+    },
+  },
+  {
+    name: "Charlotte",
+    category: "classic",
+    gender: "female",
+    meaning: {
+      tr: "Özgür ruh, zarif kararlılık ve asalet",
+      en: "Free-spirited grace with poise and resolve",
+    },
+  },
+];
+
 const ELEMENT_ORDER: readonly ElementType[] = ["ates", "hava", "su", "toprak"];
 
 const COMPLEMENT_TIE_ORDER: Record<ElementType, readonly ElementType[]> = {
@@ -585,20 +1048,26 @@ function normalizeTr(value: string): string {
   return value.trim().toLocaleLowerCase("tr-TR");
 }
 
+function getInspirationPool(lang: Language): readonly CuratedNameInspiration[] {
+  return lang === "en" ? NAME_INSPIRATIONS_EN : NAME_INSPIRATIONS;
+}
+
 function getSingleNamePool(lang: Language): EnrichedNameInspiration[] {
-  return NAME_INSPIRATIONS.filter((entry) => !entry.name.includes(" ")).map((entry) => {
-    const analysis = analyzePerson(entry.name, "", "", lang);
-    return {
-      ...entry,
-      arabic: analysis.person.arabic,
-      ebcedTotal: analysis.combinedTotal,
-      dominantElement: analysis.dominantElement.key,
-    };
-  });
+  return getInspirationPool(lang)
+    .filter((entry) => !entry.name.includes(" "))
+    .map((entry) => {
+      const analysis = analyzePerson(entry.name, "", "", lang);
+      return {
+        ...entry,
+        arabic: analysis.person.arabic,
+        ebcedTotal: analysis.combinedTotal,
+        dominantElement: analysis.dominantElement.key,
+      };
+    });
 }
 
 export function getEnrichedInspirations(lang: Language): EnrichedNameInspiration[] {
-  return NAME_INSPIRATIONS.map((entry) => {
+  return getInspirationPool(lang).map((entry) => {
     const analysis = analyzePerson(entry.name, "", "", lang);
     return {
       ...entry,
@@ -643,7 +1112,7 @@ const KNOWN_MALE_NAMES = new Set([
   "ilyas", "omar", "umar", "muhammad", "mohammed", "mohammad", "yousef", "youssef",
   "ahmad", "oliver", "liam", "leo", "theo", "mateo", "george", "william", "henry",
   "alexander", "sebastian", "james", "luke", "thomas", "christopher", "philip",
-  "lucas", "ethan", "beau",
+  "lucas", "ethan", "beau", "elias", "julian", "arthur", "samuel", "dante",
 ]);
 
 const KNOWN_FEMALE_NAMES = new Set([
@@ -659,7 +1128,8 @@ const KNOWN_FEMALE_NAMES = new Set([
   "rukiye", "hacer", "nadiye", "selma", "aisha", "ayesha", "fatima", "khadija",
   "zainab", "zaynab", "sara", "sarah", "hannah", "mary", "eve", "sophia", "sofia",
   "charlotte", "catherine", "kate", "chloe", "zoe", "grace", "alice", "rose",
-  "louise", "olivia", "emma", "clara", "monique", "dominique",
+  "louise", "olivia", "emma", "clara", "monique", "dominique", "elena", "nora",
+  "iris", "aurora", "aurelia", "claire",
 ]);
 
 export function detectNameGender(firstName: string): InspirationGender {
@@ -668,9 +1138,13 @@ export function detectNameGender(firstName: string): InspirationGender {
   if (KNOWN_MALE_NAMES.has(token)) return "male";
   if (KNOWN_FEMALE_NAMES.has(token)) return "female";
 
-  const matched = NAME_INSPIRATIONS.find(
-    (entry) => !entry.name.includes(" ") && normalizeTurkishKey(entry.name) === token
-  );
+  const matched =
+    NAME_INSPIRATIONS.find(
+      (entry) => !entry.name.includes(" ") && normalizeTurkishKey(entry.name) === token
+    ) ??
+    NAME_INSPIRATIONS_EN.find(
+      (entry) => !entry.name.includes(" ") && normalizeTurkishKey(entry.name) === token
+    );
   return matched?.gender ?? "all";
 }
 
