@@ -1,19 +1,25 @@
 {
-  "name": "ebced-prototip",
+  "name": "huruf",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:webpack": "node -e \"process.env.NEXT_TEST_WASM_DIR=require('path').join(process.cwd(),'node_modules','@next','swc-wasm-nodejs'); require('child_process').spawnSync('npx',['next','dev','--webpack'],{stdio:'inherit',shell:true})\"",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.3",
+    "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
