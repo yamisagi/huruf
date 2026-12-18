@@ -12,7 +12,7 @@
 
 ### Özellikler
 
-- **Çift Dilli Arayüz & IP Bazlı Otomatik Dil (`TR / EN`):** Next.js 16 `proxy.ts` üzerinden Vercel IP ülke bilgisiyle (`x-vercel-ip-country`) otomatik dil belirler; üst bardaki `TR / EN` anahtarıyla istenilen zaman değiştirilebilir.
+- **Çift Dilli Arayüz & Otomatik Dil (`TR / EN`):** Tarayıcı dili ve hafif istemci taraflı IP ülke tespiti (`api.country.is`) ile otomatik dil belirler; üst bardaki `TR / EN` anahtarıyla istenilen zaman değiştirilebilir.
 - **3 Katmanlı Çeviri Motoru & Tek Tıkla Harf Seçici:** Kompakt Osmanlıca/Arapça imlâ sözlüğü, yazım varyasyonu normalleştirici (`Muhammad/Mohammed`, `Aisha/Ayesha`, `Yousef/Youssef` vb.), Türkçe/İngilizce/Avrupa isimleri için dile duyarlı fonetik kurallar ve Arapça klavye gerektirmeyen **tıklanabilir harf değiştirici** (`س/ص/ث`, `ت/ط`, `ه/ح/خ`, `ك/ق`, `ا/ع`).
 - **Ebced-i Kebîr & Ebced-i Sağîr:** 28 klasik Arap harfi (1–1000) ve Osmanlıca ek harfler (`پ`, `چ`, `ژ`, `گ`, `ڭ`) üzerinden toplam ebced değerini ve basamak özetini hesaplar; harekeleri ve tatweel karakterlerini temizler.
 - **Çoklu İsim Desteği & Dengeleyici Çift İsim Atölyesi:** Tek bir kişiye (ör. çocuğa) iki isim verilecekse *Kişi Adı* alanına boşlukla birlikte yazılan tüm isimler ortak analiz edilir. **Çift İsim Atölyesi**, ilk isimdeki en zayıf unsuru bulup otomatik cinsiyet uyumuyla Dört Unsur dengesini tamamlayan ikinci isimler önerir.
@@ -25,7 +25,7 @@
 - **Çatı:** Next.js 16 (App Router) & React 19
 - **Dil:** TypeScript
 - **Stil & Animasyon:** Tailwind CSS v4, Motion, Lucide React
-- **Analitik:** Vercel Analytics
+- **Dağıtım:** GitHub Pages (Statik dışa aktarım + GitHub Actions)
 
 ### Kurulum ve Çalıştırma
 
@@ -60,7 +60,7 @@ npm run build
 
 ### Features
 
-- **Bilingual UI & IP-Based Auto Language (`TR / EN`):** Detects visitor region via Next.js 16 `proxy.ts` (`x-vercel-ip-country`) with an `Accept-Language` fallback and a top-bar `TR / EN` switcher persisted in `localStorage`.
+- **Bilingual UI & Auto Language (`TR / EN`):** Detects visitor language via browser settings and lightweight client-side IP country lookup (`api.country.is`), with a top-bar `TR / EN` switcher persisted in `localStorage`.
 - **3-Layer Transliteration Engine & 1-Click Letter Picker:** Combines a compact curated Arabic/Ottoman dictionary, cross-language spelling canonicalization (`Muhammad/Mohammed`, `Aisha/Ayesha`, `Yousef/Youssef`, etc.), separate Turkish and English/European phonetic rules, and a **1-click ambiguous letter picker** (`س/ص/ث`, `ت/ط`, `ه/ح/خ`, `ك/ق`, `ا/ع`) — no Arabic keyboard required.
 - **Abjad al-Kabīr & Abjad al-Saghīr:** Calculates classical values (1–1000) across the 28 Arabic letters plus Ottoman extensions (`پ`, `چ`, `ژ`, `گ`, `ڭ`), stripping diacritics and tatweel automatically.
 - **Double-Name Support & Balancing Double-Name Studio:** Enter multiple given names separated by spaces in the *Name* field for a combined analysis, or use the **Double-Name Studio** to discover gender-matched second names that balance the weakest element of the first name.
@@ -73,7 +73,7 @@ npm run build
 - **Framework:** Next.js 16 (App Router) & React 19
 - **Language:** TypeScript
 - **Styling & Motion:** Tailwind CSS v4, Motion, Lucide React
-- **Analytics:** Vercel Analytics
+- **Hosting:** GitHub Pages (Static export + GitHub Actions)
 
 ### Getting Started
 
