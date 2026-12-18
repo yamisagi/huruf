@@ -13,11 +13,11 @@ export const ebcedStyles = {
   secondaryButton:
     "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-[#121A2E]/70 px-4 py-2 text-sm font-medium text-[#F3D98B] transition hover:border-[#F3D98B]/60 hover:bg-[#18233D] cursor-pointer",
   chip:
-    "inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/25 bg-[#121A2E]/80 px-3.5 py-1.5 text-xs font-medium text-[#E5DEC9] transition hover:border-[#F3D98B]/60 hover:text-[#F3D98B] cursor-pointer",
+    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4AF37]/25 bg-[#121A2E]/80 px-3.5 py-1.5 text-xs font-medium text-[#E5DEC9] transition hover:border-[#F3D98B]/60 hover:text-[#F3D98B] cursor-pointer",
   tabList:
-    "inline-flex w-full sm:w-auto rounded-xl border border-[#D4AF37]/20 bg-[#070B14]/80 p-1",
+    "inline-flex w-full sm:w-fit shrink-0 rounded-xl border border-[#D4AF37]/20 bg-[#070B14]/80 p-1",
   tabButton:
-    "relative flex-1 sm:flex-none rounded-lg px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer text-[#9AA6BE] hover:text-[#F4EFE6] aria-selected:bg-[#121A2E] aria-selected:text-[#F3D98B] aria-selected:after:content-[''] aria-selected:after:absolute aria-selected:after:inset-x-3 aria-selected:after:bottom-0 aria-selected:after:border-b-2 aria-selected:after:border-[#F3D98B]",
+    "relative flex-1 sm:flex-none whitespace-nowrap rounded-lg px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer text-[#9AA6BE] hover:text-[#F4EFE6] aria-selected:bg-[#121A2E] aria-selected:text-[#F3D98B] aria-selected:after:content-[''] aria-selected:after:absolute aria-selected:after:inset-x-3 aria-selected:after:bottom-0 aria-selected:after:border-b-2 aria-selected:after:border-[#F3D98B]",
 } as const;
 
 export const ELEMENT_BADGE_STYLES: Record<

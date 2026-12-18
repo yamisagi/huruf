@@ -2,8 +2,8 @@ export const compatibilityStyles = {
   workspaceSection: "py-10 sm:py-12",
   workspaceCard: "p-5 sm:p-8",
   toolbar:
-    "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#D4AF37]/15 pb-5 mb-6",
-  presetsRow: "flex flex-wrap items-center gap-2",
+    "flex flex-wrap items-center justify-center lg:justify-between gap-3 border-b border-[#D4AF37]/15 pb-5 mb-6",
+  presetsRow: "flex flex-wrap items-center justify-center lg:justify-end gap-2 shrink-0",
   presetsLabel: "text-xs text-[#8A96B0]",
   analysisTabPanel: "space-y-6",
 
